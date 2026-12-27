@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!-- Gebaut von build.mjs, nicht von Hand ändern. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joris Conrad – Open Source</title>
+  <meta name="description" content="Die Open-Source-Projekte von Joris Conrad: Mac-Apps, Home-Assistant-Integrationen und Werkzeuge für KI-Agenten.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://jokeks2023.github.io/de/">
+  <link rel="alternate" hreflang="en" href="https://jokeks2023.github.io/">
+  <link rel="alternate" hreflang="de" href="https://jokeks2023.github.io/de/">
+  <link rel="alternate" hreflang="x-default" href="https://jokeks2023.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joris Conrad – Open Source">
+  <meta property="og:description" content="Die Open-Source-Projekte von Joris Conrad: Mac-Apps, Home-Assistant-Integrationen und Werkzeuge für KI-Agenten.">
+  <meta property="og:url" content="https://jokeks2023.github.io/de/">
+  <meta property="og:image" content="https://jokeks2023.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+  <a class="skip btn btn-primary" href="#main">Zum Inhalt</a>
+
+  <header class="site-header">
+    <div class="bar glass">
+      <span class="path"><a href="https://jorisconrad.com/de/" aria-label="Zu jorisconrad.com" title="Zu jorisconrad.com">~/</a><a href="/de/">open-source</a></span>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="wide" href="#projects">Projekte</a>
+        <a class="wide" href="#install">Installieren</a>
+        <a class="wide" href="https://jorisconrad.com/de/">jorisconrad.com <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/JoKeks2023">GitHub <span aria-hidden="true">↗</span></a>
+        <div class="lang" role="group" aria-label="Sprache"><span aria-current="true">de</span><a href="/" hreflang="en" lang="en" data-lang="en">en</a></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="stage" id="stage">
+      <canvas class="field" id="field" aria-hidden="true"></canvas>
+      <section class="wrap hero">
+        <p class="pill glass"><span class="dot" aria-hidden="true"></span>Open Source auf GitHub</p>
+        <h1 class="hero-title" lang="en" aria-label="here’s the source."><span class="word" style="--i:0" aria-hidden="true">here’s</span> <span class="word" style="--i:1" aria-hidden="true">the</span> <span class="word" style="--i:2" aria-hidden="true">source.</span></h1>
+        <p class="lead">Apps, Integrationen und Werkzeuge, die ich für mich baue und teile. Der Code ist offen, und das meiste kannst du gleich ausprobieren.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">Projekte ansehen <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://github.com/JoKeks2023">GitHub-Profil <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap section" aria-labelledby="try-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Zum Ausprobieren</p>
+        <h2 class="section-title" id="try-title">Direkt loslegen</h2>
+      </div>
+      <div class="bento">
+        <article class="panel feature span-7" data-reveal>
+          <p class="status"><span class="dot" style="--dot:#8f8f99" aria-hidden="true"></span>Vorabversion · macOS</p>
+          <h3>tracr</h3>
+          <p class="feature-text">Mehrere Coding-Agenten laufen gleichzeitig, und abends weiß ich nicht, wie lange ich gearbeitet habe. tracr liest, was sie auf der Platte hinterlassen, und zählt meine Zeit nur einmal.</p>
+          <div class="btn-row"><a class="btn" href="https://tracr.jorisconrad.com/">Zu tracr <span aria-hidden="true">↗</span></a></div>
+          <div class="shot shot-wide"><img src="/assets/img/tracr-day.webp" alt="Tagesansicht von tracr mit gezählter Zeit, Agent-Sitzungen und geschätzten Kosten, gefüllt mit Beispieldaten" width="1440" height="923" loading="lazy"></div>
+        </article>
+        <article class="panel feature span-5" data-reveal>
+          <p class="status"><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Läuft · Web</p>
+          <h3>iDentifier</h3>
+          <p class="feature-text">Welches iPhone ist das? Ein paar Fragen zu Kameras, Farbe und Tasten reichen. Ohne Anmeldung.</p>
+          <div class="btn-row"><a class="btn" href="https://jokeks2023.github.io/iDentifier/">Quiz öffnen <span aria-hidden="true">↗</span></a></div>
+          <div class="shot shot-phones">
+            <img src="/assets/img/identifier-frage.webp" alt="iDentifier fragt, wie die Kameras auf der Rückseite aussehen" width="560" height="1120" loading="lazy">
+            <img src="/assets/img/identifier-ergebnis.webp" alt="Ergebnis in iDentifier: iPhone 17 Pro" width="560" height="1120" loading="lazy">
+          </div>
+        </article>
+        <section class="panel install span-12" id="install" aria-labelledby="install-title" data-reveal>
+          <div>
+            <h3 id="install-title">Installieren</h3>
+            <p class="muted">Projekt auswählen, Befehle kopieren.</p>
+            <div class="chips" role="tablist" aria-labelledby="install-title">
+              <button type="button" class="btn btn-sm" role="tab" id="tab-tracr" aria-controls="panel-tracr" aria-selected="true">tracr</button>
+              <button type="button" class="btn btn-sm" role="tab" id="tab-rb-sync" aria-controls="panel-rb-sync" aria-selected="false">RB Sync</button>
+              <button type="button" class="btn btn-sm" role="tab" id="tab-huly-mcp" aria-controls="panel-huly-mcp" aria-selected="false">huly-mcp</button>
+              <button type="button" class="btn btn-sm" role="tab" id="tab-ha" aria-controls="panel-ha" aria-selected="false">Home Assistant</button>
+            </div>
+          </div>
+          <div>
+          <div class="tabpanel" role="tabpanel" id="panel-tracr" aria-labelledby="tab-tracr">
+            <div class="code">
+              <pre tabindex="0" aria-label="tracr"><code><span data-prompt="$ ">brew tap JoKeks2023/tracr</span>
+<span data-prompt="$ ">brew trust JoKeks2023/tracr</span>
+<span data-prompt="$ ">brew install --cask tracr</span></code></pre>
+              <button type="button" class="btn btn-sm copy" data-copy="brew tap JoKeks2023/tracr
+brew trust JoKeks2023/tracr
+brew install --cask tracr" data-copied="Kopiert ✓" data-failed="Markieren" aria-label="Befehle kopieren für tracr" aria-live="polite">Kopieren</button>
+            </div>
+            <p class="note">macOS auf Apple Silicon und Intel, Vorabversion. Gibt es auch als <a class="link" href="https://tracr.jorisconrad.com/download">.dmg zum Laden</a>.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-rb-sync" aria-labelledby="tab-rb-sync">
+            <div class="code">
+              <pre tabindex="0" aria-label="RB Sync"><code><span data-prompt="$ ">brew tap JoKeks2023/rb-sync</span>
+<span data-prompt="$ ">brew trust --cask jokeks2023/rb-sync/rb-sync</span>
+<span data-prompt="$ ">brew install --cask rb-sync</span></code></pre>
+              <button type="button" class="btn btn-sm copy" data-copy="brew tap JoKeks2023/rb-sync
+brew trust --cask jokeks2023/rb-sync/rb-sync
+brew install --cask rb-sync" data-copied="Kopiert ✓" data-failed="Markieren" aria-label="Befehle kopieren für RB Sync" aria-live="polite">Kopieren</button>
+            </div>
+            <p class="note">Ab macOS 12, Vorabversion: am besten erst mit Kopien der Bibliothek testen. Alle Dateien liegen in den <a class="link" href="https://github.com/JoKeks2023/rb-sync/releases">Releases</a>.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-huly-mcp" aria-labelledby="tab-huly-mcp">
+            <div class="code">
+              <pre tabindex="0" aria-label="huly-mcp"><code><span data-prompt="> ">/plugin marketplace add JoKeks2023/huly-mcp</span>
+<span data-prompt="> ">/plugin install huly@huly-mcp</span>
+<span data-prompt="> ">/huly:setup</span></code></pre>
+              <button type="button" class="btn btn-sm copy" data-copy="/plugin marketplace add JoKeks2023/huly-mcp
+/plugin install huly@huly-mcp
+/huly:setup" data-copied="Kopiert ✓" data-failed="Markieren" aria-label="Befehle kopieren für huly-mcp" aria-live="polite">Kopieren</button>
+            </div>
+            <p class="note">In Claude Code, mit einem Huly-Konto. Für Claude Desktop, Cursor und andere steht der Weg im <a class="link" href="https://github.com/JoKeks2023/huly-mcp#quick-start">Quick start</a>.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-ha" aria-labelledby="tab-ha">
+            <ul class="hacs">
+              <li><span>Schulportal Hessen</span><a class="btn btn-sm" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JoKeks2023&amp;repository=sph-homeassistant&amp;category=integration" aria-label="Schulportal Hessen: In HACS öffnen">In HACS öffnen <span aria-hidden="true">↗</span></a></li>
+              <li><span>Pioneer AVR</span><a class="btn btn-sm" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JoKeks2023&amp;repository=Pioneer-AVR-Homeassistant&amp;category=integration" aria-label="Pioneer AVR: In HACS öffnen">In HACS öffnen <span aria-hidden="true">↗</span></a></li>
+              <li><span>PhidgetHA</span><a class="btn btn-sm" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JoKeks2023&amp;repository=PhidgetHA&amp;category=integration" aria-label="PhidgetHA: In HACS öffnen">In HACS öffnen <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="note">Öffnet dein eigenes Home Assistant und fügt das Repository in HACS hinzu.</p>
+          </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Projekte</p>
+        <h2 class="section-title" id="projects-title">Was offen liegt</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Projekte filtern">
+        <button type="button" class="btn btn-sm" data-filter="all" aria-pressed="true">Alle</button>
+        <button type="button" class="btn btn-sm" data-filter="app" aria-pressed="false">Apps</button>
+        <button type="button" class="btn btn-sm" data-filter="agents" aria-pressed="false">KI-Agenten</button>
+        <button type="button" class="btn btn-sm" data-filter="ha" aria-pressed="false">Home Assistant</button>
+        <button type="button" class="btn btn-sm" data-filter="web" aria-pressed="false">Im Browser</button>
+      </div>
+      <ul class="repos">
+        <li class="repo" data-tags="app agents" data-reveal>
+          <span class="icon"><img src="/assets/img/tracr.webp" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>tracr</h3>
+            <p class="repo-name">tracr</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Ein lokales Entwicklungstagebuch und Zeitbuch für die Arbeit mit mehreren Coding-Agenten. Es zeigt, was passiert ist, wie lange ich wirklich gearbeitet habe und was es gekostet hat. <a class="link" href="https://jorisconrad.com/de/projects/tracr/" aria-label="Mehr dazu: tracr auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#8f8f99" aria-hidden="true"></span>Vorabversion</li>
+              <li><span class="dot" style="--dot:#dea584" aria-hidden="true"></span>Rust</li>
+              <li>AGPL-3.0</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://tracr.jorisconrad.com/" aria-label="tracr: Website">Website <span aria-hidden="true">↗</span></a><a class="btn btn-sm" href="https://github.com/JoKeks2023/tracr" aria-label="tracr: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="app" data-reveal>
+          <span class="icon"><img src="/assets/img/rb-sync.svg" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>RB Sync</h3>
+            <p class="repo-name">rb-sync</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Gleicht rekordbox- und Traktor-Bibliotheken samt Musikordnern über NAS oder SSD zwischen zwei Macs ab. Auf dem einen Mac vorbereiten, auf dem anderen auflegen. <a class="link" href="https://jorisconrad.com/de/projects/rb-sync/" aria-label="Mehr dazu: RB Sync auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#8f8f99" aria-hidden="true"></span>Vorabversion</li>
+              <li><span class="dot" style="--dot:#f05138" aria-hidden="true"></span>Swift</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://jokeks2023.github.io/rb-sync/" aria-label="RB Sync: Website">Website <span aria-hidden="true">↗</span></a><a class="btn btn-sm" href="https://github.com/JoKeks2023/rb-sync" aria-label="RB Sync: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="agents" data-reveal>
+          <span class="icon"><img src="/assets/img/huly.svg" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>huly-mcp</h3>
+            <p class="repo-name">huly-mcp</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Ein MCP-Server, mit dem Claude und andere KI-Agenten in Huly arbeiten: Issues, Dokumente, Chat, Planer. Für selbst gehostetes Huly und Huly Cloud. <a class="link" href="https://jorisconrad.com/de/projects/huly-mcp/" aria-label="Mehr dazu: huly-mcp auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Veröffentlicht</li>
+              <li><span class="dot" style="--dot:#3178c6" aria-hidden="true"></span>TypeScript</li>
+              <li>EPL-2.0</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://jokeks2023.github.io/huly-mcp/" aria-label="huly-mcp: Website">Website <span aria-hidden="true">↗</span></a><a class="btn btn-sm" href="https://github.com/JoKeks2023/huly-mcp" aria-label="huly-mcp: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="web" data-reveal>
+          <span class="icon"><img src="/assets/img/identifier.webp" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>iDentifier</h3>
+            <p class="repo-name">iDentifier</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Google Pixel oder welche Spielkonsole du vor dir hast.</p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Läuft</li>
+              <li><span class="dot" style="--dot:#3178c6" aria-hidden="true"></span>TypeScript</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://jokeks2023.github.io/iDentifier/" aria-label="iDentifier: Öffnen">Öffnen <span aria-hidden="true">↗</span></a><a class="btn btn-sm" href="https://github.com/JoKeks2023/iDentifier" aria-label="iDentifier: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="web" data-reveal>
+          <span class="icon"><img src="/assets/img/blocklist.svg" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>Universal Blocklist</h3>
+            <p class="repo-name">adaptive-blocklist</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Blocklisten für Pi-hole und AdGuard Home, die zum Gerät passen. Geräteart und Module auswählen, einen Link einfügen, fertig. Täglich neu gebaut. <a class="link" href="https://jorisconrad.com/de/projects/adaptive-blocklist/" aria-label="Mehr dazu: Universal Blocklist auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Läuft</li>
+              <li><span class="dot" style="--dot:#3178c6" aria-hidden="true"></span>TypeScript</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://jokeks2023.github.io/adaptive-blocklist/" aria-label="Universal Blocklist: Öffnen">Öffnen <span aria-hidden="true">↗</span></a><a class="btn btn-sm" href="https://github.com/JoKeks2023/adaptive-blocklist" aria-label="Universal Blocklist: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="app" data-reveal>
+          <span class="icon"><img src="/assets/img/toolbox.webp" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>Apple Toolbox</h3>
+            <p class="repo-name">apple-toolbox</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Eine Lab-App für Entwickler: Experimente auf den öffentlichen APIs von iPhone, iPad, Mac, Apple Watch und Apple TV. Wenn etwas nicht funktioniert, nennt die App den Grund. <a class="link" href="https://jorisconrad.com/de/projects/apple-toolbox/" aria-label="Mehr dazu: Apple Toolbox auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#8f8f99" aria-hidden="true"></span>In Entwicklung</li>
+              <li><span class="dot" style="--dot:#f05138" aria-hidden="true"></span>Swift</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://jokeks2023.github.io/apple-toolbox/" aria-label="Apple Toolbox: Website">Website <span aria-hidden="true">↗</span></a><a class="btn btn-sm" href="https://github.com/JoKeks2023/apple-toolbox" aria-label="Apple Toolbox: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="app" data-reveal>
+          <span class="icon"><img src="/assets/img/housephone.webp" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>Housephone</h3>
+            <p class="repo-name">housephone</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Leitet Anrufe der FRITZ!Box aufs iPhone und die Apple Watch, mit normalem Anrufbildschirm und ohne VPN. <a class="link" href="https://jorisconrad.com/de/projects/housephone/" aria-label="Mehr dazu: Housephone auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#8f8f99" aria-hidden="true"></span>In Entwicklung</li>
+              <li><span class="dot" style="--dot:#f05138" aria-hidden="true"></span>Swift</li>
+              <li>Apache-2.0</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://github.com/JoKeks2023/housephone" aria-label="Housephone: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="app" data-reveal>
+          <span class="icon"><img src="/assets/img/govee.webp" alt="" width="44" height="44" loading="lazy"></span>
+          <div>
+            <h3>Govee Mac</h3>
+            <p class="repo-name">smartlightsMac</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Eine native Mac-App zur Steuerung smarter Lampen. Sie spricht direkt mit Govee und über Home Assistant mit weiteren Herstellern. <a class="link" href="https://jorisconrad.com/de/projects/smartlights-mac/" aria-label="Mehr dazu: Govee Mac auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#8f8f99" aria-hidden="true"></span>In Entwicklung</li>
+              <li><span class="dot" style="--dot:#f05138" aria-hidden="true"></span>Swift</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://github.com/JoKeks2023/smartlightsMac" aria-label="Govee Mac: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="ha" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.939 10.627 13.061.749a1.505 1.505 0 0 0-2.121 0l-9.879 9.878C.478 11.21 0 12.363 0 13.187v9c0 .826.675 1.5 1.5 1.5h9.227l-4.063-4.062a2.034 2.034 0 0 1-.664.113c-1.13 0-2.05-.92-2.05-2.05s.92-2.05 2.05-2.05 2.05.92 2.05 2.05c0 .233-.041.456-.113.665l3.163 3.163V9.928a2.05 2.05 0 0 1-1.15-1.84c0-1.13.92-2.05 2.05-2.05s2.05.92 2.05 2.05a2.05 2.05 0 0 1-1.15 1.84v8.127l3.146-3.146A2.051 2.051 0 0 1 18 12.239c1.13 0 2.05.92 2.05 2.05s-.92 2.05-2.05 2.05c-.25 0-.488-.047-.709-.13L12.9 20.602v3.088h9.6c.825 0 1.5-.675 1.5-1.5v-9c0-.825-.477-1.977-1.061-2.561z"/></svg></span>
+          <div>
+            <h3>Schulportal Hessen</h3>
+            <p class="repo-name">sph-homeassistant</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Holt Stundenplan, Vertretungen, Hausaufgaben und Schulkalender aus dem Schulportal Hessen in Home Assistant, nur lesend. Inoffiziell. <a class="link" href="https://jorisconrad.com/de/projects/schulportal-hessen-home-assistant/" aria-label="Mehr dazu: Schulportal Hessen auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Veröffentlicht</li>
+              <li><span class="dot" style="--dot:#6aa6ff" aria-hidden="true"></span>Python</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://github.com/JoKeks2023/sph-homeassistant" aria-label="Schulportal Hessen: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="ha" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.939 10.627 13.061.749a1.505 1.505 0 0 0-2.121 0l-9.879 9.878C.478 11.21 0 12.363 0 13.187v9c0 .826.675 1.5 1.5 1.5h9.227l-4.063-4.062a2.034 2.034 0 0 1-.664.113c-1.13 0-2.05-.92-2.05-2.05s.92-2.05 2.05-2.05 2.05.92 2.05 2.05c0 .233-.041.456-.113.665l3.163 3.163V9.928a2.05 2.05 0 0 1-1.15-1.84c0-1.13.92-2.05 2.05-2.05s2.05.92 2.05 2.05a2.05 2.05 0 0 1-1.15 1.84v8.127l3.146-3.146A2.051 2.051 0 0 1 18 12.239c1.13 0 2.05.92 2.05 2.05s-.92 2.05-2.05 2.05c-.25 0-.488-.047-.709-.13L12.9 20.602v3.088h9.6c.825 0 1.5-.675 1.5-1.5v-9c0-.825-.477-1.977-1.061-2.561z"/></svg></span>
+          <div>
+            <h3>Pioneer AVR</h3>
+            <p class="repo-name">Pioneer-AVR-Homeassistant</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Steuert den Receiver Pioneer VSX-827 aus Home Assistant, direkt über das lokale Netzwerk. <a class="link" href="https://jorisconrad.com/de/projects/pioneer-avr-home-assistant/" aria-label="Mehr dazu: Pioneer AVR auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Veröffentlicht</li>
+              <li><span class="dot" style="--dot:#6aa6ff" aria-hidden="true"></span>Python</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://github.com/JoKeks2023/Pioneer-AVR-Homeassistant" aria-label="Pioneer AVR: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="repo" data-tags="ha" data-reveal>
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.939 10.627 13.061.749a1.505 1.505 0 0 0-2.121 0l-9.879 9.878C.478 11.21 0 12.363 0 13.187v9c0 .826.675 1.5 1.5 1.5h9.227l-4.063-4.062a2.034 2.034 0 0 1-.664.113c-1.13 0-2.05-.92-2.05-2.05s.92-2.05 2.05-2.05 2.05.92 2.05 2.05c0 .233-.041.456-.113.665l3.163 3.163V9.928a2.05 2.05 0 0 1-1.15-1.84c0-1.13.92-2.05 2.05-2.05s2.05.92 2.05 2.05a2.05 2.05 0 0 1-1.15 1.84v8.127l3.146-3.146A2.051 2.051 0 0 1 18 12.239c1.13 0 2.05.92 2.05 2.05s-.92 2.05-2.05 2.05c-.25 0-.488-.047-.709-.13L12.9 20.602v3.088h9.6c.825 0 1.5-.675 1.5-1.5v-9c0-.825-.477-1.977-1.061-2.561z"/></svg></span>
+          <div>
+            <h3>PhidgetHA</h3>
+            <p class="repo-name">PhidgetHA</p>
+          </div>
+          <div class="repo-body">
+            <p class="repo-text">Phidgets-RFID-Reader in Home Assistant, direkt über USB, ohne Add-on und ohne MQTT-Broker. <a class="link" href="https://jorisconrad.com/de/projects/phidgetha/" aria-label="Mehr dazu: PhidgetHA auf jorisconrad.com">Mehr dazu</a></p>
+            <ul class="repo-meta">
+              <li><span class="dot" style="--dot:#5fd38d" aria-hidden="true"></span>Veröffentlicht</li>
+              <li><span class="dot" style="--dot:#6aa6ff" aria-hidden="true"></span>Python</li>
+              <li>MIT</li>
+            </ul>
+          </div>
+          <div class="repo-links"><a class="btn btn-sm" href="https://github.com/JoKeks2023/PhidgetHA" aria-label="PhidgetHA: Code">Code <span aria-hidden="true">↗</span></a></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="cta-title">
+      <div class="panel cta" data-reveal>
+        <h2 class="section-title" id="cta-title">Fehler gefunden?</h2>
+        <p>Fehler und Ideen gehören in die Issues des jeweiligen Projekts. Für alles andere schreib mir.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/JoKeks2023?tab=repositories">Alle Repositories <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="mailto:git@jorisconrad.com">Mail schreiben</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">Joris Conrad</p>
+          <p class="muted">Baut Apps, Integrationen und ein Homelab. Hier liegt der Open-Source-Teil, der Rest ist auf jorisconrad.com.</p>
+        </div>
+        <nav class="footer-links" aria-label="jorisconrad.com">
+          <a href="https://jorisconrad.com/de/">jorisconrad.com</a>
+          <a href="https://jorisconrad.com/de/projects/">Alle Projekte</a>
+          <a href="https://jorisconrad.com/de/setup/">Homelab &amp; Setup</a>
+          <a href="https://jorisconrad.com/de/about/">Über mich</a>
+          <a href="https://jorisconrad.com/de/contact/">Kontakt</a>
+          <a href="https://github.com/JoKeks2023">GitHub</a>
+        </nav>
+      </div>
+      <div class="legal">
+        <span>© 2026 Joris Conrad</span>
+        <span><a href="https://jorisconrad.com/de/privacy/">Datenschutz</a><a href="https://jorisconrad.com/de/impressum/">Impressum</a></span>
+        <a href="https://github.com/JoKeks2023/jokeks2023.github.io">Quelltext dieser Seite</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

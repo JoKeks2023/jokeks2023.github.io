@@ -1,1 +1,15 @@
-Hi, Das ist der erste test von github seiten
+# jokeks2023.github.io
+
+Startseite für meine Open-Source-Projekte: <https://jokeks2023.github.io>. Design wie auf [jorisconrad.com](https://jorisconrad.com).
+
+- `build.mjs`: Texte und Projektliste, baut `index.html` (Englisch) und `de/index.html`
+- `assets/`: Stylesheet, Skript, Schriften, Bilder
+
+Projekt ergänzen: Eintrag in `PROJECTS`, Icon nach `assets/img/`, dann
+
+```sh
+node build.mjs
+python3 -m http.server   # ansehen auf http://localhost:8000
+```
+
+GitHub Pages liefert den Stand von `main` direkt aus.
