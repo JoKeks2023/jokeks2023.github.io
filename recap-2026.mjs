@@ -37,7 +37,7 @@ const T = {
     locale: 'en-US', path: '/2026/', title: 'Open source in 2026 – Joris Conrad', headline: 'Open source in 2026',
     description: 'What Joris Conrad started and released as open source in 2026.',
     lead: 'What I started and released in the open this year.',
-    full: 'See my whole year', facts: [[943, 'commits in 11 projects'], [218, 'merged pull requests'], [154, 'closed issues'], [40, 'releases in 6 projects']],
+    teaser: 'See the recap', full: 'See my whole year', facts: [[943, 'commits in 11 projects'], [218, 'merged pull requests'], [154, 'closed issues'], [40, 'releases in 6 projects']],
     graph: 'Day by day', graphText: '8,377 contributions on GitHub across 162 days. This covers all my repos, private ones included.', less: 'less', more: 'more',
     months: 'Commits per month', monthsText: 'Most of these projects started in August or later. The busiest day was September 29 with 218 commits.', month: 'Month', commits: 'Commits',
     projects: 'Commits per project', projectsText: 'Four projects make up about three quarters.',
@@ -58,7 +58,7 @@ const T = {
     locale: 'de-DE', path: '/de/2026/', title: 'Open Source 2026 – Joris Conrad', headline: 'Open Source 2026',
     description: 'Was Joris Conrad 2026 als Open Source angefangen und veröffentlicht hat.',
     lead: 'Was ich in diesem Jahr offen angefangen und veröffentlicht habe.',
-    full: 'Mein ganzes Jahr ansehen', facts: [[943, 'Commits in 11 Projekten'], [218, 'gemergte Pull Requests'], [154, 'geschlossene Issues'], [40, 'Releases in 6 Projekten']],
+    teaser: 'Rückblick ansehen', full: 'Mein ganzes Jahr ansehen', facts: [[943, 'Commits in 11 Projekten'], [218, 'gemergte Pull Requests'], [154, 'geschlossene Issues'], [40, 'Releases in 6 Projekten']],
     graph: 'Tag für Tag', graphText: '8.377 Beiträge auf GitHub an 162 Tagen. Hier zählen alle meine Repos, auch die privaten.', less: 'weniger', more: 'mehr',
     months: 'Commits pro Monat', monthsText: 'Die meisten dieser Projekte haben erst ab August angefangen. Der stärkste Tag war der 29. September mit 218 Commits.', month: 'Monat', commits: 'Commits',
     projects: 'Commits pro Projekt', projectsText: 'Vier Projekte machen zusammen rund drei Viertel aus.',
@@ -101,6 +101,29 @@ function heatmap(locale, from, to, className) {
   return `<svg viewBox="0 0 ${x + 10} 106" class="heatmap ${className}" aria-hidden="true">${labels}${cells}</svg>`;
 }
 
+// Feld ganz oben auf der Startseite, komplett anklickbar
+export function recapTeaser(lang) {
+  const t = T[lang];
+  const number = new Intl.NumberFormat(t.locale);
+  return `
+      <section class="wrap teaser-wrap" aria-label="${t.headline}">
+        <a class="panel teaser" href="${t.path}" aria-label="${t.headline}: ${t.teaser}" data-reveal>
+          <div class="teaser-head"><h2>${t.headline}</h2><span class="btn btn-primary">${t.teaser} <span aria-hidden="true">→</span></span></div>
+          <dl class="facts">${t.facts.map(([value, label]) => `
+            <div><dt>${label}</dt><dd>${number.format(value)}</dd></div>`).join('')}
+          </dl>
+          ${graph(t)}
+          <p class="muted">${t.graphText}</p>
+        </a>
+      </section>`;
+}
+
+const graph = (t) => `<div role="img" aria-label="${t.graph}: ${t.graphText}">
+          ${heatmap(t.locale, 0, 11, 'heatmap-full')}
+          ${heatmap(t.locale, 0, 5, 'heatmap-half')}
+          ${heatmap(t.locale, 6, 11, 'heatmap-half')}
+        </div>`;
+
 export function recapMain(lang, projects) {
   const t = T[lang];
   const number = new Intl.NumberFormat(t.locale);
@@ -121,11 +144,7 @@ export function recapMain(lang, projects) {
 
       <section aria-labelledby="graph" data-reveal>
         ${head('graph', t.graph, t.graphText)}
-        <div role="img" aria-label="${t.graph}: ${t.graphText}">
-          ${heatmap(t.locale, 0, 11, 'heatmap-full')}
-          ${heatmap(t.locale, 0, 5, 'heatmap-half')}
-          ${heatmap(t.locale, 6, 11, 'heatmap-half')}
-        </div>
+        ${graph(t)}
         <p class="heatmap-key" aria-hidden="true">${t.less}${[0, 1, 2, 3, 4].map((l) => `<i class="l${l}"></i>`).join('')}${t.more}</p>
       </section>
 

@@ -2,7 +2,7 @@
 // den Rückblick 2026/index.html und de/2026/index.html aus recap-2026.mjs.
 // Aufruf: node build.mjs – keine Abhängigkeiten, das Ergebnis wird mit eingecheckt.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { recapMain, recapMeta } from './recap-2026.mjs';
+import { recapMain, recapMeta, recapTeaser } from './recap-2026.mjs';
 
 const SITE = 'https://jokeks2023.github.io';
 const HOME = 'https://jorisconrad.com';
@@ -301,7 +301,7 @@ function home(lang) {
   const t = T[lang];
   const words = t.headline.split(' ');
   return `    <div class="stage" id="stage">
-      <canvas class="field" id="field" aria-hidden="true"></canvas>
+      <canvas class="field" id="field" aria-hidden="true"></canvas>${recapTeaser(lang)}
       <section class="wrap hero">
         <p class="pill glass"><span class="dot" aria-hidden="true"></span>${t.pill}</p>
         <h1 class="hero-title" lang="en" aria-label="${t.headline}">${words.map((w, i) => `<span class="word" style="--i:${i}" aria-hidden="true">${w}</span>`).join(' ')}</h1>

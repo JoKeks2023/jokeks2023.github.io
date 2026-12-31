@@ -100,13 +100,14 @@ section[id] {
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
-.skip {
+/* .btn setzt position: relative, deshalb .skip.btn */
+.skip.btn {
   position: fixed;
   top: -4rem;
   left: 1rem;
   z-index: 60;
 }
-.skip:focus {
+.skip.btn:focus {
   top: 1rem;
 }
 
@@ -688,6 +689,40 @@ section[id] {
   letter-spacing: -0.03em;
   font-weight: 600;
 }
+.teaser-wrap {
+  padding-top: 6rem;
+}
+.teaser-wrap + .hero {
+  padding-top: 4rem;
+}
+.teaser {
+  display: block;
+  padding: 1.5rem;
+}
+.teaser-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+.teaser h2 {
+  font-size: clamp(1.875rem, 1.6rem + 1vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.teaser .facts {
+  gap: 1.25rem 1.5rem;
+  margin: 1.5rem 0 1.75rem;
+}
+.teaser .facts dd {
+  font-size: 1.75rem;
+}
+.teaser > .muted {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
 .heatmap {
   display: block;
   width: 100%;
@@ -920,6 +955,15 @@ section[id] {
   }
 }
 @media (min-width: 40rem) {
+  .teaser-wrap {
+    padding-top: 7rem;
+  }
+  .teaser-wrap + .hero {
+    padding-top: 6rem;
+  }
+  .teaser {
+    padding: 2rem;
+  }
   .facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
