@@ -334,8 +334,8 @@ function home(lang) {
           <p class="feature-text">${t.idText}</p>
           <div class="btn-row"><a class="btn" href="${t.idUrl}">${t.idCta} ${arrow()}</a></div>
           <div class="shot shot-phones">
-            <img src="/assets/img/identifier-frage.webp" alt="${t.idAlt1}" width="560" height="1120" loading="lazy">
-            <img src="/assets/img/identifier-ergebnis.webp" alt="${t.idAlt2}" width="560" height="1120" loading="lazy">
+            <img src="/assets/img/identifier-frage-${lang}.webp" alt="${t.idAlt1}" width="560" height="1120" loading="lazy">
+            <img src="/assets/img/identifier-ergebnis-${lang}.webp" alt="${t.idAlt2}" width="560" height="1120" loading="lazy">
           </div>
         </article>
         <section class="panel install span-12" id="install" aria-labelledby="install-title" data-reveal>
