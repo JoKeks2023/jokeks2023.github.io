@@ -3,6 +3,7 @@
 Startseite für meine Open-Source-Projekte: <https://jokeks2023.github.io>. Design wie auf [jorisconrad.com](https://jorisconrad.com).
 
 - `build.mjs`: Texte und Projektliste, baut `index.html` (Englisch) und `de/index.html`
+- `recap-2026.mjs`: Rückblick unter `/2026/` und `/de/2026/`, Zahlen fest eingetragen
 - `assets/`: Stylesheet, Skript, Schriften, Bilder
 
 Projekt ergänzen: Eintrag in `PROJECTS`, Icon nach `assets/img/`, dann

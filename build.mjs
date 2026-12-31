@@ -1,6 +1,8 @@
-// Baut index.html (Englisch) und de/index.html aus den Daten hier unten.
+// Baut index.html (Englisch) und de/index.html aus den Daten hier unten, dazu
+// den Rückblick 2026/index.html und de/2026/index.html aus recap-2026.mjs.
 // Aufruf: node build.mjs – keine Abhängigkeiten, das Ergebnis wird mit eingecheckt.
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { recapMain, recapMeta } from './recap-2026.mjs';
 
 const SITE = 'https://jokeks2023.github.io';
 const HOME = 'https://jorisconrad.com';
@@ -123,7 +125,7 @@ const INSTALL = [
 const T = {
   en: {
     path: '/', title: 'Joris Conrad – Open source', description: 'Joris Conrad’s open source projects: Mac apps, Home Assistant integrations and tools for AI agents.',
-    skip: 'Skip to content', main: 'Main', langLabel: 'Language', toHome: 'To jorisconrad.com', top: 'open-source',
+    skip: 'Skip to content', main: 'Main', langLabel: 'Language', toHome: 'To jorisconrad.com', top: 'open-source', recap: '2026 recap',
     navProjects: 'Projects', navInstall: 'Install', pill: 'Open source on GitHub', headline: 'here’s the source.',
     lead: 'The apps, integrations and tools I build for myself and share. The code is open, and you can try most of it right away.',
     see: 'See projects', profile: 'GitHub profile',
@@ -140,7 +142,7 @@ const T = {
   },
   de: {
     path: '/de/', title: 'Joris Conrad – Open Source', description: 'Die Open-Source-Projekte von Joris Conrad: Mac-Apps, Home-Assistant-Integrationen und Werkzeuge für KI-Agenten.',
-    skip: 'Zum Inhalt', main: 'Hauptnavigation', langLabel: 'Sprache', toHome: 'Zu jorisconrad.com', top: 'open-source',
+    skip: 'Zum Inhalt', main: 'Hauptnavigation', langLabel: 'Sprache', toHome: 'Zu jorisconrad.com', top: 'open-source', recap: 'Rückblick 2026',
     navProjects: 'Projekte', navInstall: 'Installieren', pill: 'Open Source auf GitHub', headline: 'here’s the source.',
     lead: 'Apps, Integrationen und Werkzeuge, die ich für mich baue und teile. Der Code ist offen, und das meiste kannst du gleich ausprobieren.',
     see: 'Projekte ansehen', profile: 'GitHub-Profil',
@@ -205,33 +207,35 @@ function installPanel(item, lang) {
           </div>`;
 }
 
-function page(lang) {
+// Kopf, Navigation und Fuß für alle Seiten. meta: paths je Sprache, title, description.
+function shell(lang, meta, main) {
   const t = T[lang];
+  const path = meta.paths[lang];
+  const anchor = path === t.path ? '' : t.path;
   const other = lang === 'de' ? 'en' : 'de';
   const langItem = (l) =>
-    l === lang ? `<span aria-current="true">${l}</span>` : `<a href="${T[other].path}" hreflang="${other}" lang="${other}" data-lang="${other}">${l}</a>`;
-  // Nur auf der englischen Startseite: Deutsche Browser landen einmal auf /de/, bis jemand selbst umschaltet.
+    l === lang ? `<span aria-current="true">${l}</span>` : `<a href="${meta.paths[other]}" hreflang="${other}" lang="${other}" data-lang="${other}">${l}</a>`;
+  // Nur auf englischen Seiten: Deutsche Browser landen einmal auf der deutschen Fassung, bis jemand selbst umschaltet.
   const redirect = lang === 'en'
-    ? `\n  <script>try{if((localStorage.getItem('jc-oss-lang')||navigator.language||'').slice(0,2)==='de')location.replace('/de/'+location.hash)}catch(e){}</script>`
+    ? `\n  <script>try{if((localStorage.getItem('jc-oss-lang')||navigator.language||'').slice(0,2)==='de')location.replace('${meta.paths.de}'+location.hash)}catch(e){}</script>`
     : '';
-  const words = t.headline.split(' ');
   return `<!DOCTYPE html>
 <!-- Gebaut von build.mjs, nicht von Hand ändern. -->
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">${redirect}
-  <title>${t.title}</title>
-  <meta name="description" content="${t.description}">
+  <title>${meta.title}</title>
+  <meta name="description" content="${meta.description}">
   <meta name="theme-color" content="#000000">
-  <link rel="canonical" href="${SITE}${t.path}">
-  <link rel="alternate" hreflang="en" href="${SITE}/">
-  <link rel="alternate" hreflang="de" href="${SITE}/de/">
-  <link rel="alternate" hreflang="x-default" href="${SITE}/">
+  <link rel="canonical" href="${SITE}${path}">
+  <link rel="alternate" hreflang="en" href="${SITE}${meta.paths.en}">
+  <link rel="alternate" hreflang="de" href="${SITE}${meta.paths.de}">
+  <link rel="alternate" hreflang="x-default" href="${SITE}${meta.paths.en}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${t.title}">
-  <meta property="og:description" content="${t.description}">
-  <meta property="og:url" content="${SITE}${t.path}">
+  <meta property="og:title" content="${meta.title}">
+  <meta property="og:description" content="${meta.description}">
+  <meta property="og:url" content="${SITE}${path}">
   <meta property="og:image" content="${SITE}/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -250,8 +254,9 @@ function page(lang) {
     <div class="bar glass">
       <span class="path"><a href="${HOME}/${lang}/" aria-label="${t.toHome}" title="${t.toHome}">~/</a><a href="${t.path}">${t.top}</a></span>
       <nav class="nav" aria-label="${t.main}">
-        <a class="wide" href="#projects">${t.navProjects}</a>
-        <a class="wide" href="#install">${t.navInstall}</a>
+        <a class="wide" href="${anchor}#projects">${t.navProjects}</a>
+        <a class="wide" href="${anchor}#install">${t.navInstall}</a>
+        <a class="wide" href="${t.path}2026/" aria-label="${t.recap}">2026</a>
         <a class="wide" href="${HOME}/${lang}/">jorisconrad.com ${arrow()}</a>
         <a href="${GH}">GitHub ${arrow()}</a>
         <div class="lang" role="group" aria-label="${t.langLabel}">${langItem('de')}${langItem('en')}</div>
@@ -260,7 +265,42 @@ function page(lang) {
   </header>
 
   <main id="main">
-    <div class="stage" id="stage">
+${main}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">Joris Conrad</p>
+          <p class="muted">${t.footText}</p>
+        </div>
+        <nav class="footer-links" aria-label="jorisconrad.com">
+          <a href="${HOME}/${lang}/">jorisconrad.com</a>
+          <a href="${HOME}/${lang}/projects/">${t.fProjects}</a>
+          <a href="${HOME}/${lang}/setup/">${esc(t.fLab)}</a>
+          <a href="${HOME}/${lang}/about/">${t.fAbout}</a>
+          <a href="${HOME}/${lang}/contact/">${t.fContact}</a>
+          <a href="${t.path}2026/">${t.recap}</a>
+          <a href="${GH}">GitHub</a>
+        </nav>
+      </div>
+      <div class="legal">
+        <span>© ${new Date().getFullYear()} Joris Conrad</span>
+        <span><a href="${HOME}/${lang}/privacy/">${t.privacy}</a><a href="${HOME}/${lang}/impressum/">${t.imprint}</a></span>
+        <a href="${GH}/jokeks2023.github.io">${t.source}</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function home(lang) {
+  const t = T[lang];
+  const words = t.headline.split(' ');
+  return `    <div class="stage" id="stage">
       <canvas class="field" id="field" aria-hidden="true"></canvas>
       <section class="wrap hero">
         <p class="pill glass"><span class="dot" aria-hidden="true"></span>${t.pill}</p>
@@ -331,38 +371,14 @@ function page(lang) {
           <a class="btn" href="mailto:${MAIL}">${t.ctaMail}</a>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-name">Joris Conrad</p>
-          <p class="muted">${t.footText}</p>
-        </div>
-        <nav class="footer-links" aria-label="jorisconrad.com">
-          <a href="${HOME}/${lang}/">jorisconrad.com</a>
-          <a href="${HOME}/${lang}/projects/">${t.fProjects}</a>
-          <a href="${HOME}/${lang}/setup/">${esc(t.fLab)}</a>
-          <a href="${HOME}/${lang}/about/">${t.fAbout}</a>
-          <a href="${HOME}/${lang}/contact/">${t.fContact}</a>
-          <a href="${GH}">GitHub</a>
-        </nav>
-      </div>
-      <div class="legal">
-        <span>© ${new Date().getFullYear()} Joris Conrad</span>
-        <span><a href="${HOME}/${lang}/privacy/">${t.privacy}</a><a href="${HOME}/${lang}/impressum/">${t.imprint}</a></span>
-        <a href="${GH}/jokeks2023.github.io">${t.source}</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
-`;
+    </section>`;
 }
 
-mkdirSync('de', { recursive: true });
-writeFileSync('index.html', page('en'));
-writeFileSync('de/index.html', page('de'));
-console.log(`index.html, de/index.html: ${PROJECTS.length} Projekte`);
+mkdirSync('de/2026', { recursive: true });
+mkdirSync('2026', { recursive: true });
+for (const lang of ['en', 'de']) {
+  const dir = lang === 'de' ? 'de/' : '';
+  writeFileSync(`${dir}index.html`, shell(lang, { paths: { en: T.en.path, de: T.de.path }, title: T[lang].title, description: T[lang].description }, home(lang)));
+  writeFileSync(`${dir}2026/index.html`, shell(lang, recapMeta(lang), recapMain(lang, PROJECTS)));
+}
+console.log(`Startseite und Rückblick in zwei Sprachen: ${PROJECTS.length} Projekte`);
