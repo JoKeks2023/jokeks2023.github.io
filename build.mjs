@@ -26,6 +26,7 @@ const FILTERS = [
 
 // Neues Projekt: hier einen Eintrag ergänzen, Icon nach assets/img/, dann node build.mjs.
 // icon weglassen = Home-Assistant-Logo. home = Slug der Projektseite auf jorisconrad.com.
+// siteEn = eigene englische Adresse, falls es eine gibt.
 const PROJECTS = [
   {
     name: 'tracr', repo: 'tracr', icon: 'tracr.webp', tags: 'app agents', status: 'pre', tech: 'Rust', license: 'AGPL-3.0',
@@ -47,9 +48,9 @@ const PROJECTS = [
   },
   {
     name: 'iDentifier', repo: 'iDentifier', icon: 'identifier.webp', tags: 'web', status: 'live', tech: 'TypeScript', license: 'MIT',
-    site: `${SITE}/iDentifier/`,
-    en: 'Works out which Apple device, Google Pixel or game console is in front of you with a few simple questions. The app itself is in German.',
-    de: 'Findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Google Pixel oder welche Spielkonsole du vor dir hast.',
+    site: `${SITE}/iDentifier/`, siteEn: `${SITE}/iDentifier/en/`, home: 'identifier',
+    en: 'Works out which device is in front of you with a few simple questions. It knows 1,621 phones, tablets, computers, watches, headphones, speakers and consoles, from Apple and Samsung to Xbox. In German and English.',
+    de: 'Findet mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast. Kennt 1.621 Handys, Tablets, Computer, Uhren, Kopfhörer, Lautsprecher und Konsolen, von Apple und Samsung bis Xbox. Auf Deutsch und Englisch.',
   },
   {
     name: 'Universal Blocklist', repo: 'adaptive-blocklist', icon: 'blocklist.svg', tags: 'web', status: 'live', tech: 'TypeScript', license: 'MIT',
@@ -132,8 +133,8 @@ const T = {
     tryEyebrow: 'Try it out', tryTitle: 'Start right here',
     tracrText: 'Several coding agents run at once, and in the evening I can’t say how long I worked. tracr reads what they leave on disk and counts my time once.',
     tracrCta: 'Visit tracr', tracrAlt: 'tracr day view with counted time, agent sessions and estimated cost, filled with sample data',
-    idText: 'Which iPhone is this? A few questions about cameras, color and buttons are enough. No sign-up, in German.',
-    idCta: 'Open the quiz', idAlt1: 'iDentifier asks what the cameras on the back look like', idAlt2: 'iDentifier result: iPhone 17 Pro',
+    idText: 'Which iPhone is this? A few questions about cameras, color and buttons are enough. Also works for Samsung, Pixel, Xiaomi, consoles and more, without a sign-up.',
+    idCta: 'Open the quiz', idUrl: `${SITE}/iDentifier/en/`, idAlt1: 'iDentifier asks what the cameras on the back look like', idAlt2: 'iDentifier result: iPhone 17 Pro',
     installTitle: 'Install', installText: 'Pick a project and copy the commands.', copy: 'Copy', copied: 'Copied ✓', failed: 'Select it', copyLabel: 'Copy commands for', hacs: 'Open in HACS',
     projEyebrow: 'Projects', projTitle: 'What’s in the open', filter: 'Filter projects', code: 'Code', site: 'Website', open: 'Open', more: 'Read more', moreLabel: 'on jorisconrad.com',
     ctaTitle: 'Found a bug?', ctaText: 'Bugs and ideas go into the issues of the project. For everything else, write me.', ctaRepos: 'All repositories', ctaMail: 'Send an email',
@@ -149,8 +150,8 @@ const T = {
     tryEyebrow: 'Zum Ausprobieren', tryTitle: 'Direkt loslegen',
     tracrText: 'Mehrere Coding-Agenten laufen gleichzeitig, und abends weiß ich nicht, wie lange ich gearbeitet habe. tracr liest, was sie auf der Platte hinterlassen, und zählt meine Zeit nur einmal.',
     tracrCta: 'Zu tracr', tracrAlt: 'Tagesansicht von tracr mit gezählter Zeit, Agent-Sitzungen und geschätzten Kosten, gefüllt mit Beispieldaten',
-    idText: 'Welches iPhone ist das? Ein paar Fragen zu Kameras, Farbe und Tasten reichen. Ohne Anmeldung.',
-    idCta: 'Quiz öffnen', idAlt1: 'iDentifier fragt, wie die Kameras auf der Rückseite aussehen', idAlt2: 'Ergebnis in iDentifier: iPhone 17 Pro',
+    idText: 'Welches iPhone ist das? Ein paar Fragen zu Kameras, Farbe und Tasten reichen. Geht auch mit Samsung, Pixel, Xiaomi, Konsolen und mehr, ohne Anmeldung.',
+    idCta: 'Quiz öffnen', idUrl: `${SITE}/iDentifier/`, idAlt1: 'iDentifier fragt, wie die Kameras auf der Rückseite aussehen', idAlt2: 'Ergebnis in iDentifier: iPhone 17 Pro',
     installTitle: 'Installieren', installText: 'Projekt auswählen, Befehle kopieren.', copy: 'Kopieren', copied: 'Kopiert ✓', failed: 'Markieren', copyLabel: 'Befehle kopieren für', hacs: 'In HACS öffnen',
     projEyebrow: 'Projekte', projTitle: 'Was offen liegt', filter: 'Projekte filtern', code: 'Code', site: 'Website', open: 'Öffnen', more: 'Mehr dazu', moreLabel: 'auf jorisconrad.com',
     ctaTitle: 'Fehler gefunden?', ctaText: 'Fehler und Ideen gehören in die Issues des jeweiligen Projekts. Für alles andere schreib mir.', ctaRepos: 'Alle Repositories', ctaMail: 'Mail schreiben',
@@ -166,8 +167,9 @@ const status = (key, lang) => `<span class="dot" style="--dot:${STATUS[key].colo
 
 function repoRow(p, lang) {
   const t = T[lang];
+  const site = lang === 'en' && p.siteEn ? p.siteEn : p.site;
   const links = [
-    p.site && `<a class="btn btn-sm" href="${p.site}" aria-label="${p.name}: ${p.tags === 'web' ? t.open : t.site}">${p.tags === 'web' ? t.open : t.site} ${arrow()}</a>`,
+    site && `<a class="btn btn-sm" href="${site}" aria-label="${p.name}: ${p.tags === 'web' ? t.open : t.site}">${p.tags === 'web' ? t.open : t.site} ${arrow()}</a>`,
     `<a class="btn btn-sm" href="${GH}/${p.repo}" aria-label="${p.name}: ${t.code}">${t.code} ${arrow()}</a>`,
   ].filter(Boolean);
   const more = p.home ? ` <a class="link" href="${HOME}/${lang}/projects/${p.home}/" aria-label="${t.more}: ${p.name} ${t.moreLabel}">${t.more}</a>` : '';
@@ -330,7 +332,7 @@ function home(lang) {
           <p class="status">${status('live', lang)} · Web</p>
           <h3>iDentifier</h3>
           <p class="feature-text">${t.idText}</p>
-          <div class="btn-row"><a class="btn" href="${SITE}/iDentifier/">${t.idCta} ${arrow()}</a></div>
+          <div class="btn-row"><a class="btn" href="${t.idUrl}">${t.idCta} ${arrow()}</a></div>
           <div class="shot shot-phones">
             <img src="/assets/img/identifier-frage.webp" alt="${t.idAlt1}" width="560" height="1120" loading="lazy">
             <img src="/assets/img/identifier-ergebnis.webp" alt="${t.idAlt2}" width="560" height="1120" loading="lazy">
